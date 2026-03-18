@@ -1,5 +1,5 @@
 #include "../core/config.hpp"
-#include "../core/resources.hpp"
+#include "../core/resources.cpp"
 #include <cctype>
 
 int main() {
