@@ -1,5 +1,5 @@
-#include "../include/config.hpp"
-#include "../include/resources.hpp"
+#include "../core/config.hpp"
+#include "../core/resources.hpp"
 #include <cctype>
 #include <string>
 
