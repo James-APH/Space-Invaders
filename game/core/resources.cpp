@@ -4,6 +4,7 @@
 #include <SFML/System.hpp>
 #include <expected>
 #include <filesystem>
+#include <memory>
 
 namespace fs = std::filesystem;
 
@@ -20,10 +21,10 @@ struct Resources {
   sf::SoundBuffer shield_damage_sound;
   sf::SoundBuffer shiled_break_sound;
 
-  Resources();
+  Resources() {}
 };
 
-auto load_resources()
+inline auto load_resources()
     -> std::expected<std::unique_ptr<Resources>, CommonErrors> {
 
   // making the path to the assets folder:
