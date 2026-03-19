@@ -2,13 +2,14 @@
 #define BODY_HPP
 
 #include "../core/config.hpp"
+#include <memory>
 #include <optional>
 #include <string>
 
 namespace core {
 
 struct Title {
-  std::string name = "";
+  std::string label = "";
 };
 
 struct Position {
@@ -17,6 +18,11 @@ struct Position {
 };
 
 struct Skeleton {
+  f32 w = 0;
+  f32 h = 0;
+};
+
+struct Boundaries {
   f32 w = 0;
   f32 h = 0;
 };
@@ -39,27 +45,30 @@ struct Attack {
 };
 
 struct Body {
-  Title title;
+  std::optional<Title> title = std::nullopt;
   Position position;
   Skeleton skeleton;
   Skin skin;
-  std::optional<Heart> heart;
-  std::optional<Muscle> muscle;
-  std::optional<Attack> attack;
+  std::optional<Boundaries> boundaries = std::nullopt;
+  std::optional<Heart> heart = std::nullopt;
+  std::optional<Muscle> muscle = std::nullopt;
+  std::optional<Attack> attack = std::nullopt;
 };
 
 class BodyBuilder {
 private:
-  Body body;
+  std::shared_ptr<Body> body;
 
 public:
-  BodyBuilder(Body &body) : body(body) {}
+  BodyBuilder(Body *body) : body(body) {}
 
   auto add_title(std::string name) -> BodyBuilder &;
 
   auto add_position(f32 x, f32 y) -> BodyBuilder &;
 
   auto add_skeleton(f32 w, f32 h) -> BodyBuilder &;
+
+  auto add_boundaries(f32 w, f32 h) -> BodyBuilder &;
 
   auto add_skin(sf::Sprite clothing) -> BodyBuilder &;
 
