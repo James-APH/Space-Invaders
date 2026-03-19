@@ -4,7 +4,7 @@ project(SpaceInvaders LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# CRITICAL: Tell CMake NOT to scan for modules
+# Don't scan for modules
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 # Help CMake find Homebrew SFML 3
@@ -15,12 +15,17 @@ endif()
 find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System Audio)
 
 add_executable(SpaceInvaders 
-    game/ui/main.cpp
-    game/core/resources.cpp
+    src/core/resources.cpp
+    src/core/state.cpp
+    src/ui/main.cpp
+    src/ui/splash.cpp
 )
 
-# Root-level includes for "game/core/..." style paths
-target_include_directories(SpaceInvaders PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+# ✅ Only expose include/ (this is the key fix)
+target_include_directories(SpaceInvaders
+    PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
 
 target_link_libraries(SpaceInvaders
     PRIVATE
