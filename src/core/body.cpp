@@ -23,8 +23,29 @@ auto core::BodyBuilder::add_boundaries(f32 w, f32 h) -> BodyBuilder & {
   return *this;
 }
 
+auto core::BodyBuilder::add_visibility(bool is_visible) -> BodyBuilder & {
+  this->body->visibility.visible = is_visible;
+  return *this;
+}
+
+auto core::BodyBuilder::add_dimension(std::vector<u32> planes)
+    -> BodyBuilder & {
+  this->body->dimension.planes = planes;
+  return *this;
+}
+
+auto core::BodyBuilder::add_dimension(u32 plane) -> BodyBuilder & {
+  this->body->dimension.planes.push_back(plane);
+  return *this;
+}
+
+auto core::BodyBuilder::add_direction(f32 radians) -> BodyBuilder & {
+  this->body->direction->radians = radians;
+  return *this;
+}
+
 auto core::BodyBuilder::add_skin(sf::Sprite clothing) -> BodyBuilder & {
-  this->body->skin.clothing = clothing;
+  this->body->skin->clothing = clothing;
   return *this;
 }
 
@@ -43,5 +64,3 @@ auto core::BodyBuilder::add_attack(i32 damage) -> BodyBuilder & {
   this->body->attack->dmg = damage;
   return *this;
 }
-
-// auto core::BodyBuilder::get_body() -> Body * { return &body; }
