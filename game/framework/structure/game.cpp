@@ -1,13 +1,14 @@
-#include "../../include/core/body.hpp"
-#include "../../include/core/config.hpp"
+#include "body.hpp"
+#include "config.hpp"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <cctype>
+#include <memory>
 
 class Player {
 private:
-  core::Body *body;
+  std::shared_ptr<core::Body> body;
 
 public:
   Player(sf::Texture clothing) {
@@ -23,7 +24,7 @@ public:
 
 class Alien {
 private:
-  core::Body *body;
+  std::shared_ptr<core::Body> body;
 
 public:
   Alien(sf::Texture clothing, core::f32 pos_x, core::f32 pos_y) {
@@ -39,7 +40,7 @@ public:
 
 class Bullet {
 private:
-  core::Body *body;
+  std::shared_ptr<core::Body> body;
 
 public:
   Bullet(sf::Texture clothing, core::f32 pos_x, core::f32 pos_y) {
@@ -53,7 +54,7 @@ public:
 
 class Wall {
 private:
-  core::Body *body;
+  std::shared_ptr<core::Body> body;
 
 public:
   Wall(sf::Texture clothing, core::f32 pos_x, core::f32 pos_y) {

@@ -1,5 +1,5 @@
-#include "../../include/core/resources.hpp"
-#include "../../include/core/config.hpp"
+#include "resources.hpp"
+#include "config.hpp"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>

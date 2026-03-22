@@ -1,7 +1,7 @@
 #ifndef BODY_HPP
 #define BODY_HPP
 
-#include "../core/config.hpp"
+#include "config.hpp"
 #include <memory>
 #include <optional>
 #include <string>

@@ -1,8 +1,8 @@
 #ifndef COLLISIONS_HPP
 #define COLLISIONS_HPP
 
-#include "../core/body.hpp"
-#include "../core/config.hpp"
+#include "body.hpp"
+#include "config.hpp"
 #include "vector"
 #include <memory>
 

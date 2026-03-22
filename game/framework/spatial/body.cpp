@@ -1,4 +1,4 @@
-#include "../../include/core/body.hpp"
+#include "body.hpp"
 
 auto core::BodyBuilder::add_title(std::string label) -> BodyBuilder & {
   this->body->title->label = label;

@@ -11,3 +11,6 @@ The STL headers that I am mainly focusing on are:
 - std::memory
 - std::random
 - std::filesystem
+- std::optional
+
+I have a small side quest to understand cmake.

@@ -1,14 +1,14 @@
 #ifndef RESOURCES_HPP
 #define RESOURCES_HPP
 
-#include "../core/config.hpp"
+#include "config.hpp"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <expected>
 #include <memory>
 
-namespace core {
+namespace engine {
 
 struct Resources {
   sf::Texture alien_texture;
@@ -29,6 +29,6 @@ struct Resources {
 auto load_resources()
     -> std::expected<std::unique_ptr<Resources>, CommonErrors>;
 
-} // namespace core
+} // namespace engine
 
 #endif /* RESOURCES_HPP */
