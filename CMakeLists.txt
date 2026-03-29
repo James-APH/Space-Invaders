@@ -21,7 +21,6 @@ add_executable(SpaceInvaders
     src/ui/splash.cpp
 )
 
-# ✅ Only expose include/ (this is the key fix)
 target_include_directories(SpaceInvaders
     PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include

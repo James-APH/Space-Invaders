@@ -12,13 +12,6 @@ auto framework::BodyBuilder::add_skeleton(f32 w, f32 h) -> BodyBuilder & {
   return *this;
 }
 
-auto framework::BodyBuilder::add_collider(
-    CollisionShapeType collision_shape = CollisionShapeType::NO_SHAPE)
-    -> BodyBuilder & {
-  this->body.collider.shape = collision_shape;
-  return *this;
-}
-
 auto framework::BodyBuilder::add_direction(f32 radians) -> BodyBuilder & {
   this->body.direction->radians = radians;
   return *this;

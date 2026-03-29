@@ -6,20 +6,6 @@
 
 namespace framework {
 /**
- * @brief Types of collision shapes used by bodies.
- */
-enum class CollisionShapeType {
-  TRIANGLE,  ///< Triangle collision shape
-  RECTANGLE, ///< Rectangle collision shape
-  ELLIPSE,   ///< Ellipse collision shape
-  NO_SHAPE,  ///< Body has no collision shape
-};
-
-struct CollisionShape {
-  CollisionShapeType shape = CollisionShapeType::NO_SHAPE;
-};
-
-/**
  * @brief Represents the direction a body is facing
  */
 struct Direction {
@@ -70,7 +56,6 @@ struct Attack {
 struct Body {
   Position position;                  ///< The position of the body
   Skeleton skeleton;                  ///< The dimensions of the body
-  CollisionShape collider;            ///< The collision shape of the body
   std::optional<Heart> heart;         ///< The health of the body
   std::optional<Muscle> muscle;       ///< The movement speed of the body
   std::optional<Attack> attack;       ///< The damage of the body
@@ -109,13 +94,6 @@ public:
    * @return Reference to the builder for method chaining
    */
   auto add_skeleton(f32 w, f32 h) -> BodyBuilder &;
-
-  /**
-   * @brief Adds a collision shape to the body
-   * @param shape_type The type of shape used for managing collisions
-   * @return Reference to the builder for method chaining
-   */
-  auto add_collider(CollisionShapeType shape_type) -> BodyBuilder &;
 
   /**
    * @brief Adds a direction to the body
